@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "content-draft-pipeline"
+version = "1.0.0"
+description = "Конвейер генерации черновиков постов с шаблонами и обязательной проверкой человеком"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+telegram = ["pyTelegramBotAPI>=4.14"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+content-draft-pipeline = "content_draft_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["content_draft_pipeline*"]
+
+[tool.setuptools.package-data]
+content_draft_pipeline = ["templates/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

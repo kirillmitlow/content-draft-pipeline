@@ -1,0 +1,4 @@
+# Ядро content-draft-pipeline работает только на стандартной библиотеке Python 3.11+.
+# Опциональные зависимости:
+#   pyTelegramBotAPI>=4.14   # только для адаптера Telegram-меню (content_draft_pipeline/bot.py)
+#   pytest>=8.0              # только для запуска автотестов
